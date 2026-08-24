@@ -1,0 +1,16 @@
+# Dependencies and local runtimes
+node_modules/
+.runtime/
+
+# Generated local inventory (contains machine-specific paths)
+all_skills.md
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="本地 AI 工具、Skills、Plugins 与 MCP 资产只读看板">
+  <title>AI Agent Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="AI Agent Explorer 首页">
+        <span class="brand-mark" aria-hidden="true">AX</span>
+        <span><strong>Agent Explorer</strong><small>LOCAL INVENTORY</small></span>
+      </a>
+      <nav class="side-nav">
+        <p class="nav-label">工作台</p>
+        <button class="nav-item active" type="button"><span>⌂</span>资产总览</button>
+        <button class="nav-item" type="button" data-focus-search><span>◇</span>工具与技能</button>
+        <button class="nav-item" type="button" data-export><span>↗</span>导出与共享</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="security-card" aria-label="安全状态">
+        <div class="security-head"><span class="live-dot"></span><strong>本地只读</strong></div>
+        <p>扫描数据不离开设备，目录操作仅限已识别路径。</p>
+        <div class="permission-row"><span>文件读取</span><b>允许</b></div>
+        <div class="permission-row"><span>文件写入</span><b class="muted">未授权</b></div>
+      </section>
+      <p class="sidebar-foot">AI Agent Explorer · v1.1</p>
+    </aside>
+
+    <main class="workspace" id="top">
+      <div class="overview-page" id="overview-page">
+      <header class="topbar">
+        <div><p class="eyebrow">LOCAL AI ECOSYSTEM</p><h1>本地资产总览</h1></div>
+        <div class="top-actions">
+          <div class="scan-state"><span class="live-dot"></span><span id="scan-status">等待扫描</span></div>
+          <button class="button ghost" id="rescan-btn" type="button"><span id="rescan-icon">↻</span>重新扫描</button>
+          <button class="button primary" id="export-btn" type="button">↓ 导出报告</button>
+        </div>
+      </header>
+
+      <section class="hero-panel" aria-labelledby="hero-title">
+        <div>
+          <span class="safe-pill"><span class="live-dot"></span>安全只读 · 数据仅保留在本机</span>
+          <h2 id="hero-title">看清你电脑里的<br><em>AI 工具生态</em></h2>
+          <p>统一梳理 Agent、IDE、Skills、Plugins 与 MCP 配置，不修改任何本地文件。</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="core">AI</span>
+          <i class="node n1">S</i><i class="node n2">M</i><i class="node n3">P</i><i class="node n4">⌘</i>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="扫描统计">
+        <article class="stat-card"><span class="stat-kicker">TOOLS</span><strong id="stat-total-engines">—</strong><p>已识别工具</p><i class="stat-accent cyan"></i></article>
+        <article class="stat-card"><span class="stat-kicker">SKILLS</span><strong id="stat-total-skills">—</strong><p>技能与插件</p><i class="stat-accent lime"></i></article>
+        <article class="stat-card"><span class="stat-kicker">CAPABILITIES</span><strong id="stat-total-capabilities">—</strong><p>核心能力</p><i class="stat-accent violet"></i></article>
+        <article class="stat-card"><span class="stat-kicker">CATEGORIES</span><strong id="stat-total-categories">—</strong><p>生态分类</p><i class="stat-accent amber"></i></article>
+      </section>
+
+      <section class="agent-share-panel" id="agent-share-panel" aria-labelledby="agent-share-title">
+        <div class="agent-share-copy">
+          <p class="eyebrow">AGENT-READABLE REGISTRY</p>
+          <h2 id="agent-share-title">把技能目录交给任何 Agent</h2>
+          <p>JSON 用于本机 Agent 的完整读取；紧凑上下文适合直接交给 Codex、Claude Code 或 Antigravity。Agent 也可以按任务关键词查询，只加载相关技能。完整 JSON 含本机路径，公开分享时请使用 <code>paths=0</code>。</p>
+          <code id="agent-query-endpoint">/api/skills/search?q=&lt;任务关键词&gt;&amp;limit=12</code>
+        </div>
+        <div class="agent-share-actions">
+          <button class="button primary" id="export-agent-json-btn" type="button">导出 Agent JSON</button>
+          <button class="button ghost" id="export-agent-llms-btn" type="button">导出紧凑上下文</button>
+          <button class="button ghost" id="copy-agent-query-btn" type="button">复制查询地址</button>
+        </div>
+      </section>
+
+      <section class="inventory" aria-labelledby="inventory-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">DISCOVERED LOCALLY</p><h2 id="inventory-title">已安装的 AI 工具</h2></div>
+          <p id="result-summary" class="result-summary">正在读取本地资产…</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" autocomplete="off" placeholder="搜索工具、厂商、技能或能力…"><kbd>Ctrl K</kbd></label>
+          <div class="category-filters" id="category-filters" aria-label="按分类筛选">
+            <button class="filter-pill active" type="button" data-category="all">全部 <span id="count-all">0</span></button>
+          </div>
+        </div>
+        <div class="ai-cards-grid" id="ai-cards-grid" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span><p>正在扫描本地 AI 资产…</p></div>
+        </div>
+      </section>
+      </div>
+
+      <section class="detail-page" id="detail-page" aria-labelledby="modal-title" hidden>
+        <header class="detail-page-nav">
+          <button class="back-button" id="modal-close-btn" type="button">← 返回资产总览</button>
+          <div class="detail-actions">
+            <span class="readonly-label"><span class="live-dot"></span>本地只读</span>
+            <button class="button primary" id="modal-open-folder-btn" type="button">打开主目录 ↗</button>
+          </div>
+        </header>
+        <section class="detail-hero">
+          <div class="detail-identity">
+            <span class="tool-icon xl" id="modal-icon-box">AI</span>
+            <div><div class="tag-line"><span id="modal-vendor">厂商</span><span id="modal-category">类别</span></div><h1 id="modal-title">工具名称</h1><p id="modal-desc"></p></div>
+          </div>
+          <div class="detail-signal" aria-hidden="true"><span></span><span></span><span></span><i>CONNECTED</i></div>
+        </section>
+        <div class="detail-layout">
+          <aside class="detail-aside">
+            <section class="detail-panel sticky-panel"><div class="detail-title"><span>运行能力</span><small id="capabilities-count">0 项</small></div><div class="capabilities-list" id="modal-capabilities"></div></section>
+            <section class="detail-panel"><div class="detail-title"><span>已识别路径</span><small>只读</small></div><div class="paths-list" id="modal-paths-list"></div></section>
+          </aside>
+          <section class="detail-panel skills-panel">
+            <div class="skills-toolbar"><div><p class="eyebrow">EXTENSIONS</p><h2>Skills 与扩展</h2></div><span class="skills-count" id="modal-skills-count">0 项</span></div>
+            <label class="mini-search"><span>⌕</span><input id="modal-skill-search" type="search" placeholder="按名称、描述或类型筛选…"></label>
+            <div class="skills-grid" id="modal-skills-grid"></div>
+          </section>
+        </div>
+        <button id="modal-cancel-btn" type="button" hidden>返回</button>
+      </section>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

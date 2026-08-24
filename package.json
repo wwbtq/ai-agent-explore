@@ -1,0 +1,15 @@
+{
+  "name": "ai-agent-detector",
+  "version": "1.1.0",
+  "description": "本地 AI 工具与技能全景可视化管理看板",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "agent": "node src/cli.js --export llms",
+    "test": "node --test"
+  },
+  "keywords": ["ai", "agent", "skills", "scanner", "dashboard"],
+  "author": "wwbtq",
+  "license": "MIT"
+}
